@@ -2,3 +2,6 @@
 Screenshot*.png
 2604 Ruzel P. Timbal Resume.pdf
 *.url
+
+# Local Claude Code memory (see CLAUDE.md)
+.memory/
