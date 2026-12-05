@@ -153,7 +153,9 @@
   html.js .screen { min-height: 100%; }
   html.js .screen:not(.on) { display: none; }
   html:not(.js) .screen + .screen { margin-top: 64px; }
-  .screen.on { animation: screen-in .4s cubic-bezier(.2,.7,.2,1) both; }
+  /* Screen change: the pages ride one wheel whose hub sits far left, so they float along an arc together (JS: arcSwap) */
+  .screens.arcing { overflow: hidden; }
+  html.js .screens.arcing > .screen.leaving { display: flex; position: absolute; margin: 0; pointer-events: none; }
   @keyframes screen-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .scrim { display: none; }
 
@@ -1450,7 +1452,39 @@
     const burger = document.getElementById('burger');
     const cases = [...document.querySelectorAll('.case')];
     const caseLinks = [...document.querySelectorAll('.cs-list a')];
-    let cur = -1;
+    let cur = -1, endArc = null;
+
+    // Screen change: the old page, every page between, and the new page sit on one wheel, one page-height
+    // apart, and the wheel turns until the new page is in place. Going down the sidebar the pages rise;
+    // going up they fall. Longer jumps roll through more pages and take a little longer.
+    function arcSwap(seq, dir, g) {
+      if (endArc) endArc();          // a new move ends the one still rolling, synchronously, before starting
+      if (reduceMotion || !seq[0].animate) return;
+      const last = seq.length - 1;
+      const P = Math.round(g.width * 1.6);                                   // hub distance left of the page centre
+      const gapDeg = (wrap.clientHeight + 80) / (P - g.width / 2) * 180 / Math.PI;   // keeps the pages from overlapping
+      const sp = dir * gapDeg, turn = last * sp;
+      const at = (deg) => `translateX(${-P}px) rotate(${deg}deg) translateX(${P}px)`;
+      const opts = { duration: Math.min(2200, 950 + (last - 1) * 260), easing: 'cubic-bezier(.6,0,.25,1)', fill: 'both' };
+      wrap.classList.add('arcing');
+      const anims = seq.map((el, k) => {
+        if (k < last) {
+          el.classList.add('leaving');
+          Object.assign(el.style, { top: g.top + 'px', left: g.left + 'px', width: g.width + 'px', height: k ? '' : g.height + 'px' });
+        }
+        const a0 = k * sp;
+        return el.animate([{ transform: at(a0) }, { transform: at(a0 - turn - sp * .04), offset: .86 }, { transform: at(a0 - turn) }], opts);
+      });
+      const end = () => {
+        if (endArc !== end) return;  // already ended by a newer move
+        endArc = null;
+        anims.forEach(a => a.cancel());
+        seq.forEach(el => { el.classList.remove('leaving'); ['top', 'left', 'width', 'height'].forEach(q => el.style.removeProperty(q)); });
+        wrap.classList.remove('arcing');
+      };
+      endArc = end;
+      anims[last].onfinish = end;
+    }
 
     const setDrawer = (open) => {
       document.body.classList.toggle('drawer', open);
@@ -1479,6 +1513,9 @@
       const i = screens.indexOf(screen);
       const caseEl = target && target.closest('.case');
       if (i !== cur) {
+        const old = cur >= 0 ? screens[cur] : null;
+        const g = old && { top: old.offsetTop - wrap.scrollTop, left: old.offsetLeft, width: old.offsetWidth, height: old.offsetHeight };
+        const dir = old ? Math.sign(i - cur) : 0, prevI = cur;
         cur = i;
         screens.forEach((s, j) => s.classList.toggle('on', j === i));
         links.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -1491,6 +1528,7 @@
         replay(screen);
         screen.querySelectorAll('.hkpi [data-count]').forEach(countUp);
         if (!caseEl && screen.id === 'side-project') openCase(cases.find(c => c.classList.contains('on')) || cases[0]);
+        if (old) { const seq = [old]; for (let k = prevI + dir; k !== i; k += dir) seq.push(screens[k]); seq.push(screen); arcSwap(seq, dir, g); }
       }
       if (caseEl) openCase(caseEl);
       wrap.scrollTop = 0;
@@ -1514,6 +1552,14 @@
       if (e.key === 'ArrowLeft') go(-1);
     });
     window.addEventListener('hashchange', () => route(true));
+    // Mouse users: resting on a sidebar link for a moment rolls the pages to it (replace, so hovering doesn't fill history)
+    if (window.matchMedia('(hover: hover)').matches) {
+      let hov = 0;
+      links.forEach(a => {
+        a.addEventListener('mouseenter', () => { clearTimeout(hov); hov = setTimeout(() => { if (a.getAttribute('aria-current') !== 'page') location.replace(a.getAttribute('href')); }, 220); });
+        a.addEventListener('mouseleave', () => clearTimeout(hov));
+      });
+    }
     window.addEventListener('resize', movePill);
     route(false);
   })();
