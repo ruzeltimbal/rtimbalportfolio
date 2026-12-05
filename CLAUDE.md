@@ -54,8 +54,12 @@ headers, not line numbers (they drift in a single-file site).
 
 ## How the page is structured
 
-`index.html` is a flat sequence of blocks: nav → hero → stats → about → skills →
-projects → side-project (Zycron case studies) → education → contact → footer. Styling uses
+`index.html` is an app-style layout: a fixed navy **sidebar** (profile + section menu), a
+**top bar** (breadcrumb, progress, prev/next), and seven `<section class="screen">`s shown
+**one at a time** by a small hash router: home → about → skills → projects → side-project
+(Zycron case studies, a picker + tabbed reader) → education → contact (footer inside).
+Sidebar links and screens are matched by order. Old hash links (`#case-study`, etc.)
+still open the right screen. Without JS every screen stacks and scrolls. Styling uses
 CSS custom properties in `:root` (`--navy`, `--accent`, `--radius`, …). **Reuse these
 variables** rather than hardcoding hex values. The contact email is assembled at runtime
 from split `user`/`domain` vars and must never appear literally in the HTML. All
@@ -76,8 +80,11 @@ for each section and script are in `.memory/`.
 ## Verifying changes
 
 No test suite. To check work, open `index.html` in a browser (or use a local static
-server) and visually confirm layout, links, and animations. Check responsive behavior —
-there are mobile breakpoints at 640/720/820px.
+server) and click through every screen via the sidebar, ←/→ keys, and the Back button.
+Each screen should fit the user's laptop (1536×~700 viewport at 125% scaling) without
+scrolling. Check responsive behavior: width breakpoints at 640/820/1100px plus
+height rules (≤720/760/900px). Headless Edge can't render below a 496px width, so test
+phone width inside a 390px `<iframe>`.
 
 ## Git
 
