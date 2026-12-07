@@ -27,7 +27,7 @@
 
   .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 26px; }
   .skills li { list-style: none; padding-left: 14px; position: relative; margin-bottom: 3px; }
-  .skills li::before { content: "▪"; color: #27ae60; position: absolute; left: 0; }
+  .skills li::before { content: ""; width: 5px; height: 5px; background: #27ae60; position: absolute; left: 2px; top: .6em; }
 
   .job { margin-bottom: 10px; break-inside: avoid; }
   .job.job-split { break-inside: auto; }
@@ -57,12 +57,12 @@
   <header>
     <div class="head-text">
     <div class="name">Ruzel P. Timbal, ECE</div>
-    <div class="role">Data &amp; Reporting Analyst · Excel Automation Expert · Power BI Developer</div>
+    <div class="role">Data &amp; Reporting Analyst · Power BI Developer<br>Excel Automation Expert</div>
     <div class="role-ai"><b>Beyond Analytics</b> — Automation &amp; AI Solutions Builder</div>
     <div class="contact">
       <span><b>Email:</b> ruzeltimbal2@gmail.com</span> &nbsp;•&nbsp;
-      <span><b>Phone:</b> +63 981 279 8273</span> &nbsp;•&nbsp;
-      <span><b>Location:</b> Cebu, Philippines</span><br>
+      <span><b>Phone:</b> +63 981 279 8273</span><br>
+      <span><b>Location:</b> Cebu, Philippines</span> &nbsp;•&nbsp;
       <span><b>Portfolio:</b> <a href="https://ruzeltimbal.github.io/rtimbalportfolio/">ruzeltimbal.github.io/rtimbalportfolio</a></span>
     </div>
     </div>
@@ -74,13 +74,13 @@
 
   <h2>Core Skills &amp; Tools</h2>
   <ul class="skills">
-    <li>Microsoft Excel — advanced Macros &amp; VBA programming</li>
+    <li>Microsoft Excel — pivot tables, XLOOKUP, advanced Macros &amp; VBA</li>
     <li>Microsoft Power BI — dynamic data visualization</li>
     <li>SQL &amp; SQL Server Management Studio</li>
     <li>Microsoft Power Automate — workflow automation</li>
     <li>Microsoft 365 &amp; cloud-based collaboration tools</li>
     <li>JobDiva — data retrieval, analysis &amp; reporting</li>
-    <li>Data validation, QA &amp; reporting accuracy</li>
+    <li>Data cleanup, validation &amp; duplicate checks</li>
     <li>Analytical thinking &amp; problem solving</li>
     <li>Python · Flask · Docker · Azure (web apps)</li>
   </ul>
@@ -93,7 +93,7 @@
     <ul>
       <li>Design and develop reports, visuals, and dashboards for cross-departmental stakeholders, delivering clear insights and data-driven support using advanced business intelligence tools.</li>
       <li>Design and maintain complex SQL queries to extract, transform, and analyze data from relational databases for reporting and decision-making.</li>
-      <li>Support data validation for new and existing reports to ensure accuracy, consistency, and reliability of insights.</li>
+      <li>Clean up and validate data for new and existing reports, flagging duplicates and checking that record counts match the source, to ensure accuracy and consistency.</li>
       <li>Collaborate with recruiting managers, client relationship executives, and leadership on the design of new reports and the alteration of existing ones.</li>
       <li>Provide tools for analyzing recruitment data and generating detailed reports to track performance metrics and support data-driven decisions.</li>
     </ul>
@@ -110,11 +110,17 @@
   <div class="job">
     <div class="job-head"><span class="job-title">Product Supervisor</span><span class="job-date">Apr 2016 – Jun 2022</span></div>
     <div class="job-org">Taiyo Yuden (Philippines), Inc. — Product Engineering Dept., Lapu-Lapu City, Cebu</div>
+    <ul>
+      <li>Supervised product engineering activities, tracking production and quality data, leading problem-solving on process issues, and reporting results to management.</li>
+    </ul>
   </div>
 
   <div class="job">
     <div class="job-head"><span class="job-title">Product Engineer</span><span class="job-date">Feb 2014 – Mar 2016</span></div>
     <div class="job-org">Taiyo Yuden (Philippines), Inc. — Product Engineering Dept., Lapu-Lapu City, Cebu</div>
+    <ul>
+      <li>Evaluated product performance and maintained manufacturing processes, using production data to troubleshoot issues and keep quality on target.</li>
+    </ul>
   </div>
 
   <div class="job job-split">
@@ -155,13 +161,13 @@
       <h2>Education</h2>
       <div class="block">
         <b>Bachelor of Science in Electronics Engineering</b><br>
-        <span class="muted">University of San Carlos — Technological Center, Cebu City · 2008 – 2013</span>
+        <span class="muted">University of San Carlos — Technological Center, Cebu City<br>2008 – 2013</span>
       </div>
 
       <h2>Licenses &amp; Certifications</h2>
       <ul class="tight">
         <li>Licensed Electronics Engineer (ECE) — 2013</li>
-        <li>TESDA Instrumentation &amp; Control Servicing NC II — 2013</li>
+        <li>TESDA Instrumentation &amp; Control Servicing <span style="white-space:nowrap">NC II — 2013</span></li>
       </ul>
     </div>
     <div>
