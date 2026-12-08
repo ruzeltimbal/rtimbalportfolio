@@ -1565,6 +1565,38 @@
         a.addEventListener('mouseleave', () => clearTimeout(hov));
       });
     }
+    // Mouse wheel / touchpad: once the page is scrolled to its top or bottom edge, a further scroll rolls to the
+    // previous / next screen (no wrap-around). After a flip, or after scrolling a long page to its edge, the wheel stays
+    // locked while the touchpad's momentum fades, so it doesn't skip ahead. Momentum only fades and never reverses, so a
+    // swipe the other way, or a fresh harder swipe once the flip has settled, unlocks it. replace, like hover, so Back isn't flooded.
+    let wheelLock = 0, wheelSum = 0, wheelLast = 0, wheelDir = 0, wheelPrev = 0, wheelFlip = 0;
+    const canScroll = (el, down) => {
+      for (; el && el !== wrap; el = el.parentElement) {
+        const oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1 &&
+            (down ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0)) return true;
+      }
+      return false;
+    };
+    wrap.addEventListener('wheel', (e) => {
+      const now = performance.now();
+      if (e.ctrlKey || document.body.classList.contains('dash-lock') ||
+          Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;                                // zoom, gallery, sideways
+      const down = e.deltaY > 0, dir = down ? 1 : -1, mag = Math.abs(e.deltaY);
+      if (now < wheelLock && (dir !== wheelDir || (now > wheelFlip + 600 && mag >= 6 && mag >= wheelPrev * 2))) wheelLock = 0;
+      wheelDir = dir; wheelPrev = mag;
+      const atEdge = down ? wrap.scrollTop + wrap.clientHeight >= wrap.scrollHeight - 2 : wrap.scrollTop <= 0;
+      if (now < wheelLock || !atEdge || canScroll(e.target, down)) { wheelLock = Math.max(wheelLock, now + 250); wheelSum = 0; return; }
+      if (now - wheelLast > 300 || (wheelSum > 0) !== down) wheelSum = 0;    // a new swipe, or a change of direction, starts over
+      wheelLast = now;
+      wheelSum += e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+      if (Math.abs(wheelSum) < 12) return;                                      // touchpads send 1px steps, so a short swipe is enough
+      wheelSum = 0;
+      const i = cur + (down ? 1 : -1);
+      if (i < 0 || i >= screens.length) return;
+      wheelLock = now + 900; wheelFlip = now;
+      location.replace('#' + screens[i].id);
+    }, { passive: true });
     window.addEventListener('resize', movePill);
     route(false);
   })();
