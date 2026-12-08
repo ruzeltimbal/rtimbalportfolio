@@ -151,7 +151,8 @@
   .pager button:hover { border-color: var(--navy); }
   .burger { display: none; width: 40px; height: 40px; border: none; background: none; font-size: 1.4rem; color: var(--navy); }
   .screens { flex: 1; overflow-y: auto; position: relative; z-index: 1; padding: clamp(18px, 3.5vh, 36px) clamp(20px, 3vw, 44px); }
-  .screen { max-width: 1240px; display: flex; flex-direction: column; outline: none; }
+  /* Every screen is the same width (full column, capped at 1240px) and centred, so big monitors don't leave it hugging the left */
+  .screen { width: 100%; max-width: 1240px; margin-inline: auto; display: flex; flex-direction: column; outline: none; }
   html.js .screen { min-height: 100%; }
   html.js .screen:not(.on) { display: none; }
   html:not(.js) .screen + .screen { margin-top: 64px; }
