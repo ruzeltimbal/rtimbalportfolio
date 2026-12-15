@@ -716,7 +716,7 @@
     <i style="height:40%;animation-delay:0s"></i><i style="height:70%;animation-delay:.3s"></i><i style="height:55%;animation-delay:.6s"></i><i style="height:90%;animation-delay:.15s"></i><i style="height:45%;animation-delay:.5s"></i><i style="height:80%;animation-delay:.25s"></i><i style="height:60%;animation-delay:.7s"></i><i style="height:95%;animation-delay:.1s"></i><i style="height:50%;animation-delay:.45s"></i><i style="height:75%;animation-delay:.35s"></i>
   </div>
   <div class="side-foot">
-    <a href="Ruzel-Timbal-Resume.pdf" class="dl" download>⬇ Résumé</a>
+    <a href="Ruzel-Timbal-Resume.pdf" class="dl" id="resumeView" target="_blank" rel="noopener">📄 Résumé</a>
     <a href="https://www.linkedin.com/in/ruzel-timbal" class="li" target="_blank" rel="noopener">💼 LinkedIn</a>
   </div>
 </aside>
@@ -1557,6 +1557,8 @@
       if (e.key === 'ArrowLeft') go(-1);
     });
     window.addEventListener('hashchange', () => route(true));
+    // Sidebar résumé opens the PDF viewer in a new tab; this tab rolls to Home so that's where they land when they close it
+    document.getElementById('resumeView').addEventListener('click', () => { setTimeout(() => { location.hash = '#home'; }, 0); });
     // Mouse users: resting on a sidebar link for a moment rolls the pages to it (replace, so hovering doesn't fill history)
     if (window.matchMedia('(hover: hover)').matches) {
       let hov = 0;
