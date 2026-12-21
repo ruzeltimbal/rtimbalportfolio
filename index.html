@@ -348,21 +348,6 @@
   .viz-vba.play .vb-sweep { animation: vb-sweep 1.9s ease-in-out .2s 1 both; }
   @keyframes vb-sweep { 0% { top:4px; opacity:1; } 90% { top:calc(100% - 16px); opacity:1; } 100% { top:calc(100% - 16px); opacity:0; } }
 
-  /* Workflow automation: each flow step completes in turn */
-  .viz-flow .fl-body { flex:1; display:flex; flex-direction:column; align-items:center; padding:8px 12px 6px; background:#f7f9fc; }
-  .viz-flow .fl-step { width:100%; max-width:240px; display:flex; align-items:center; gap:7px; background:#fff; border:1px solid #dbe4ee; border-left:3px solid #cbd5e1; border-radius:5px; padding:3px 7px 3px 4px; font-size:.58rem; font-weight:600; color:var(--navy); transition: border-color .3s ease; }
-  .viz-flow .fl-ic { width:15px; height:15px; flex:none; border-radius:3px; color:#fff; font-size:.55rem; display:flex; align-items:center; justify-content:center; }
-  .viz-flow .fl-t { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .viz-flow .ok { transform:scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
-  .viz-flow.play .ok { transform:scale(1); }
-  .viz-flow.play .fl-step { border-left-color:#28c840; }
-  .viz-flow .fl-step:nth-of-type(1), .viz-flow .fl-step:nth-of-type(1) .ok { transition-delay:.3s }
-  .viz-flow .fl-step:nth-of-type(2), .viz-flow .fl-step:nth-of-type(2) .ok { transition-delay:.8s }
-  .viz-flow .fl-step:nth-of-type(3), .viz-flow .fl-step:nth-of-type(3) .ok { transition-delay:1.3s }
-  .viz-flow .fl-step:nth-of-type(4), .viz-flow .fl-step:nth-of-type(4) .ok { transition-delay:1.8s }
-  .viz-flow .fl-link { display:block; width:2px; height:7px; background:#cbd5e1; }
-  .viz-flow .fl-run { margin-top:5px; font-size:.54rem; font-weight:700; color:#16a34a; opacity:0; transition: opacity .4s ease 2.2s; }
-  .viz-flow.play .fl-run { opacity:1; }
 
   /* Data validation: source vs. report, each row checked, one mismatch flagged */
   .viz-qa .qa-body { flex:1; display:flex; flex-direction:column; padding:6px 10px 8px; font-size:.58rem; }
@@ -699,7 +684,7 @@
     .hero-chart span { animation: none; transform: scaleY(.7); }
     .spark i { animation: none; transform: scaleY(.7); }
     .bar > i, .progress i, .nav .pill, .side, .card { transition: none; }
-    .viz-rec .fn i, .viz-sql .out .r, .viz-vba .vb-row s, .viz-vba .vb-row b, .viz-vba .vb-done, .viz-flow .ok, .viz-flow .fl-step, .viz-flow .fl-run,
+    .viz-rec .fn i, .viz-sql .out .r, .viz-vba .vb-row s, .viz-vba .vb-row b, .viz-vba .vb-done,
     .viz-qa .st > span, .viz-qa .diff, .viz-qa .qa-sum, .viz-spc .trend, .viz-spc .pts, .viz-spc .oc-t { transition: none !important; }
     .viz-sql .flow, .viz-vba .vb-sweep, .viz-spc .oc-ring { animation: none !important; }
     .viz-vba .vb-sweep { opacity: 0; }
@@ -711,6 +696,84 @@
     .dash-card, .dash-page, .dash-open, .dash-open-ic i, .dash-tabs button { transition: none; }
     .rv { animation: none; }
     .rv-btn { transition: none; }
+  }
+
+  /* PROJECT TABS + FLOW CARDS (Power Automate case studies) */
+  #projects .section-sub { margin-bottom: 12px; }
+  .ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: clamp(10px, 2vh, 18px); }
+  .ptabs button { font: 600 .86rem Inter, sans-serif; color: var(--navy); background: var(--card); border: 1px solid var(--line); padding: 8px 16px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background .2s, color .2s, border-color .2s; }
+  .ptabs button small { font-size: .7rem; font-weight: 700; background: #eaf3ff; color: var(--blue); padding: 1px 7px; border-radius: 999px; }
+  .ptabs button:hover { border-color: var(--blue); }
+  .ptabs button[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .ptabs button[aria-selected="true"] small { background: var(--accent); color: #fff; }
+  .ptabs button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .ptab-panel[hidden], .dash-open[hidden] { display: none; }
+  .ptab-panel:not([hidden]) { animation: ptab-in .35s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes ptab-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .flow-card { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+  .flow-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .grid-4 .proj-viz-app { height: 198px; padding: 12px; }
+  /* One row per tab, so the six-card compaction can relax: full-size mockups, 3-line descriptions */
+  .ptab-panel.proj-screen { --vz: 1; }
+  .ptab-panel .proj-viz-app { height: clamp(170px, 30vh, 240px); }
+  @media (min-width: 821px) and (max-height: 900px) {
+    .ptab-panel.proj-screen .card.proj p { -webkit-line-clamp: 3; line-clamp: 3; margin-bottom: 8px; }
+    .ptab-panel.proj-screen .proj-meta { display: block; }
+  }
+  .flow-shot { margin-bottom: 12px; }
+  .flow-shot img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top left; transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-origin: top left; }
+  .flow-card:hover .flow-shot img, .flow-card:focus-visible .flow-shot img { transform: scale(1.06); }
+  .flow-open { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(10,44,77,.92); color: #fff; font-size: .76rem; font-weight: 700; padding: 7px 10px; border-radius: 8px; text-align: center; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+  .flow-card:hover .flow-open, .flow-card:focus-visible .flow-open { opacity: 1; transform: none; }
+  .flow-card h3 { display: block; }
+  .flow-card p { display: block; color: var(--muted); }
+  .flow-card .proj-meta { display: block; }
+  @media (hover: none) { .flow-open { opacity: 1; transform: none; } }
+  @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 820px) { .grid-4 { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Flow cards: the real diagram, upscaled; hovering pans down through the whole flow */
+  .flow-card .flow-shot img { object-position: 50% 0; transition: object-position 3.2s ease-in-out, transform .5s; background: #fff; }
+  .flow-card:hover .flow-shot img, .flow-card:focus-visible .flow-shot img { transform: none; object-position: 50% 100%; }
+  .bi-card:hover .flow-shot img, .bi-card:focus-visible .flow-shot img { object-position: 50% 0; transform: scale(1.06); }
+
+  /* Flow viewer: the diagram on the left with the current step lit up, the case study on the right */
+  .fv { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: var(--navy-3); color: #eaf2fb; animation: dash-fade .25s ease both; }
+  .fv[hidden] { display: none; }
+  .fv-bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .fv-head { flex: 1; min-width: 0; text-align: center; }
+  .fv-head b { display: block; font-family: 'Sora'; font-size: 1rem; }
+  .fv-head span { font-size: .74rem; color: #9fc0dd; }
+  .fv-btn { flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff; font-size: .95rem; cursor: pointer; }
+  .fv-btn:hover { background: rgba(255,255,255,.14); }
+  .fv-btn:focus-visible, .fv-frame:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+  .fv-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; padding: 16px 18px; }
+  .fv-left { min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .fv-frame { flex: 1; min-height: 0; overflow: auto; border-radius: 14px; background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .fv-canvas { position: relative; width: var(--cw, 100%); max-width: 100%; margin: 0 auto; }
+  .fv-canvas img { display: block; width: 100%; height: auto; animation: dash-up .4s cubic-bezier(.2,.7,.2,1) both; }
+  .fv-hl { position: absolute; border-radius: 6px; border: 3px solid var(--accent); box-shadow: 0 0 0 5px rgba(46,204,113,.25), 0 0 26px rgba(46,204,113,.55); pointer-events: none;
+    transition: left .45s cubic-bezier(.2,.7,.2,1), top .45s cubic-bezier(.2,.7,.2,1), width .45s, height .45s; animation: fv-pulse 1.6s ease-in-out infinite; }
+  .fv-hl i { position: absolute; top: -12px; left: -12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font: 800 .75rem/24px Inter, sans-serif; font-style: normal; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  @keyframes fv-pulse { 50% { box-shadow: 0 0 0 9px rgba(46,204,113,.12), 0 0 34px rgba(46,204,113,.7); } }
+  .fv-steps { flex: none; display: flex; align-items: center; gap: 12px; }
+  .fv-cap { flex: 1; min-width: 0; text-align: center; }
+  .fv-cap small { display: block; font-size: .72rem; color: #9fc0dd; letter-spacing: .08em; text-transform: uppercase; }
+  .fv-cap b { display: block; font-size: .95rem; margin: 2px 0 6px; }
+  .fv-dots { display: flex; gap: 6px; justify-content: center; }
+  .fv-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); cursor: pointer; transition: width .3s; }
+  .fv-dots button[aria-current="step"] { background: var(--accent); width: 22px; border-radius: 999px; }
+  .fv-cs { overflow: auto; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 18px; }
+  .fv-cs .proj-tags span { background: rgba(47,128,237,.2); color: #cfe3ff; }
+  .fv-cs h4 { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); margin: 14px 0 4px; }
+  .fv-cs p { font-size: .88rem; line-height: 1.6; color: #d7e5f4; margin: 0; }
+  @media (max-width: 1100px) { .fv-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .fv-cs { max-height: 30vh; } }
+  @media (max-width: 640px) { .fv-body { padding: 10px; } .fv-canvas { width: 100%; } .fv-cap b { font-size: .84rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ptab-panel:not([hidden]), .fv, .fv-canvas img, .fv-hl { animation: none; }
+    .flow-shot img, .flow-open, .ptabs button, .fv-hl, .fv-dots button { transition: none; }
+    .fv-play { display: none; }
   }
 </style>
 </head>
@@ -895,7 +958,12 @@
     </button>
   </div>
   <p class="section-sub">Representative reporting and automation work from my analytics roles. The client dashboards are real Power BI reports I built — client names, logos, and personal details are hidden.</p>
-  <div class="grid-3 proj-screen">
+  <div class="ptabs" role="tablist" aria-label="Projects by skill">
+    <button role="tab" id="pt-bi" aria-controls="pp-bi" aria-selected="false" tabindex="-1">Power BI <small>3</small></button>
+    <button role="tab" id="pt-pa" aria-controls="pp-pa" aria-selected="true">Power Automate <small>4</small></button>
+    <button role="tab" id="pt-xl" aria-controls="pp-xl" aria-selected="false" tabindex="-1">Excel Automation <small>3</small></button>
+  </div>
+  <div class="ptab-panel grid-3 proj-screen" role="tabpanel" id="pp-bi" aria-labelledby="pt-bi" hidden>
       <div class="card proj">
         <div class="proj-viz proj-viz-app viz-rec" aria-hidden="true">
           <div class="appwin">
@@ -949,6 +1017,68 @@
         <div class="proj-meta">Reporting &amp; analytics · multi-team stakeholders</div>
       </div>
 
+      <button class="card proj flow-card bi-card" type="button" onclick="document.getElementById('dashOpen').click()">
+        <span class="proj-viz proj-viz-app flow-shot" aria-hidden="true"><span class="appwin">
+          <span class="appbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b class="url">power bi · client reports</b></span>
+          <img src="dashboards/scheduling/p1-thumb.webp" alt="" width="480" height="360" loading="lazy">
+          <span class="flow-open">Open the gallery · 18 pages →</span>
+        </span></span>
+        <span class="proj-tags"><span>Power BI</span><span>DAX</span><span>Power Query</span></span>
+        <h3>Real Client Dashboards</h3>
+        <p>Five Power BI reports built for a US health system: scheduling, census, HR data quality, talent acquisition and turnover. Client names and logos are hidden.</p>
+        <span class="proj-meta">5 dashboards · 18 pages</span>
+      </button>
+  </div>
+  <div class="ptab-panel grid-4 proj-screen" role="tabpanel" id="pp-pa" aria-labelledby="pt-pa">
+      <button class="card proj flow-card" type="button" data-flow="scorecard" aria-haspopup="dialog">
+        <span class="proj-viz proj-viz-app flow-shot" aria-hidden="true"><span class="appwin">
+          <span class="appbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b class="url">power automate · weekly scorecard flow</b></span>
+          <img src="flows/scorecard/card.webp" alt="" loading="lazy">
+          <span class="flow-open">Watch it run · 9 steps →</span>
+        </span></span>
+        <span class="proj-tags"><span>Power Automate</span><span>Power BI</span><span>DAX</span><span>SharePoint</span></span>
+        <h3>Recruiter Quarterly Scorecard</h3>
+        <p>Every Monday it pulls quarter-to-date funnel numbers for an offshore recruiting team from Power BI, from submittals to starts, each against goal. It then emails a formatted scorecard and saves a CSV copy to SharePoint.</p>
+        <span class="proj-meta">Weekly · Mon 10:00 AM · 9 steps</span>
+      </button>
+
+      <button class="card proj flow-card" type="button" data-flow="digest" aria-haspopup="dialog">
+        <span class="proj-viz proj-viz-app flow-shot" aria-hidden="true"><span class="appwin">
+          <span class="appbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b class="url">power automate · daily interview email</b></span>
+          <img src="flows/digest/card.webp" alt="" loading="lazy">
+          <span class="flow-open">Watch it run · 5 steps →</span>
+        </span></span>
+        <span class="proj-tags"><span>Power Automate</span><span>Power BI</span><span>DAX</span><span>Outlook</span></span>
+        <h3>Daily Interview Digest</h3>
+        <p>At 7:45 every weekday morning it queries Power BI for that day's candidate interviews and emails the list to recruiters and client services, so the team starts the day without opening a report.</p>
+        <span class="proj-meta">Weekdays · 7:45 AM · ~20 recipients</span>
+      </button>
+
+      <button class="card proj flow-card" type="button" data-flow="autofile" aria-haspopup="dialog">
+        <span class="proj-viz proj-viz-app flow-shot" aria-hidden="true"><span class="appwin">
+          <span class="appbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b class="url">power automate · email → sharepoint intake</b></span>
+          <img src="flows/autofile/card.webp" alt="" loading="lazy">
+          <span class="flow-open">Watch it run · 7 steps →</span>
+        </span></span>
+        <span class="proj-tags"><span>Power Automate</span><span>Outlook</span><span>SharePoint</span></span>
+        <h3>Raw Data Auto-Filing</h3>
+        <p>It watches the inbox for scheduled "Raw data" report emails and saves the attachments straight to the SharePoint folder the Power BI reports read from, with no downloading or re-uploading.</p>
+        <span class="proj-meta">Email-triggered · nested conditions</span>
+      </button>
+
+      <button class="card proj flow-card" type="button" data-flow="snapshot" aria-haspopup="dialog">
+        <span class="proj-viz proj-viz-app flow-shot" aria-hidden="true"><span class="appwin">
+          <span class="appbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b class="url">power automate · weekly history log</b></span>
+          <img src="flows/snapshot/card.webp" alt="" loading="lazy">
+          <span class="flow-open">Watch it run · 4 steps →</span>
+        </span></span>
+        <span class="proj-tags"><span>Power Automate</span><span>Excel Online</span><span>SharePoint</span></span>
+        <h3>Weekly Workload Snapshot</h3>
+        <p>The workload tracker only showed the current numbers. Every Wednesday this flow copies each specialist's row into a history table with a snapshot date, so load can be compared week over week.</p>
+        <span class="proj-meta">Weekly · Wed 9:15 AM · snapshot pattern</span>
+      </button>
+  </div>
+  <div class="ptab-panel grid-3 proj-screen" role="tabpanel" id="pp-xl" aria-labelledby="pt-xl" hidden>
       <div class="card proj">
         <div class="proj-viz proj-viz-app viz-vba" aria-hidden="true">
           <div class="appwin">
@@ -968,28 +1098,6 @@
         <h3>Excel VBA Automation Toolkit</h3>
         <p>Custom VBA macros and templates that automate repetitive reporting — data cleaning, formatting, and multi-sheet consolidation — collapsing hours of manual spreadsheet work into a single click.</p>
         <div class="proj-meta">Advanced macro &amp; VBA development</div>
-      </div>
-
-      <div class="card proj">
-        <div class="proj-viz proj-viz-app viz-flow" aria-hidden="true">
-          <div class="appwin">
-            <div class="appbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b class="url">power automate · weekly report flow</b></div>
-            <div class="fl-body">
-                <div class="fl-step"><span class="fl-ic" style="background:#2f80ed">&#9200;</span><span class="fl-t">Recurrence · Mon 7:00 AM</span><span class="ok"></span></div>
-                <i class="fl-link"></i>
-                <div class="fl-step"><span class="fl-ic" style="background:#0f9d8a">&#9783;</span><span class="fl-t">Get rows · SQL Server</span><span class="ok"></span></div>
-                <i class="fl-link"></i>
-                <div class="fl-step"><span class="fl-ic" style="background:#7c5cd6">&#9998;</span><span class="fl-t">Start &amp; wait for approval</span><span class="ok"></span></div>
-                <i class="fl-link"></i>
-                <div class="fl-step"><span class="fl-ic" style="background:#e8a317">&#9636;</span><span class="fl-t">Refresh Power BI dataset</span><span class="ok"></span></div>
-              <div class="fl-run">Run succeeded · 12s</div>
-            </div>
-          </div>
-        </div>
-        <div class="proj-tags"><span>Power Automate</span><span>Microsoft 365</span></div>
-        <h3>Workflow Automation Flows</h3>
-        <p>Automated flows that route approvals, sync data between systems, and trigger scheduled report refreshes — cutting manual handoffs and improving turnaround on recurring deliverables.</p>
-        <div class="proj-meta">Process optimization · operational efficiency</div>
       </div>
 
       <div class="card proj">
@@ -1355,6 +1463,27 @@
 </div>
 
 <!-- POWER BI GALLERY — floating arc of report pages, opened from the Projects screen -->
+<div class="fv" id="fv" role="dialog" aria-modal="true" aria-labelledby="fvTitle" hidden>
+  <div class="fv-bar">
+    <button class="fv-btn" type="button" id="fvClose" aria-label="Close">✕</button>
+    <div class="fv-head"><b id="fvTitle"></b><span>Power Automate flow · real screenshot</span></div>
+    <button class="fv-btn fv-play" type="button" id="fvPlay" aria-label="Pause the run">❚❚</button>
+  </div>
+  <div class="fv-body">
+    <div class="fv-left">
+      <div class="fv-frame" id="fvFrame" tabindex="0" aria-label="Flow diagram">
+        <div class="fv-canvas" id="fvCanvas"><img id="fvImg" alt=""><span class="fv-hl" id="fvHl" aria-hidden="true"><i id="fvNum"></i></span></div>
+      </div>
+      <div class="fv-steps">
+        <button class="fv-btn" type="button" id="fvPrev" aria-label="Previous step">←</button>
+        <div class="fv-cap"><small id="fvStep"></small><b id="fvCap" aria-live="polite"></b><div class="fv-dots" id="fvDots"></div></div>
+        <button class="fv-btn" type="button" id="fvNext" aria-label="Next step">→</button>
+      </div>
+    </div>
+    <aside class="fv-cs" id="fvCs"></aside>
+  </div>
+</div>
+
 <div class="dash" id="dash" role="dialog" aria-modal="true" aria-labelledby="dashTitle" hidden>
   <div class="dash-backdrop" data-dash-close></div>
   <div class="dash-stage">
@@ -1916,6 +2045,93 @@
     window.addEventListener('hashchange', sync);
     window.addEventListener('resize', fit);
     sync();
+  })();
+
+  // Project tabs (Power BI / Power Automate / Excel Automation) + Power Automate flow viewer
+  (function () {
+    const FLOWS = {"scorecard": {"title": "Recruiter Quarterly Scorecard", "tags": ["Power Automate", "Power BI", "DAX", "SharePoint"], "problem": "Managers wanted to know who was on track for the quarter. Answering that meant opening the dashboard, filtering to the right recruiters and dates, and exporting the numbers by hand every week.", "built": "A scheduled flow that runs a custom DAX query against the Power BI dataset. For each recruiter it returns 7 funnel actuals, their goals, and the conversion rate between every stage next to its target: 25 metrics. The results become a styled HTML table for the email and a CSV that replaces last week's file in SharePoint.", "result": "One email every Monday answers \"who's on track?\", and nobody has to build it by hand.", "steps": ["Starts every Monday at 10:00 AM (Eastern)", "Looks up the files in the SharePoint library", "Clears last week's CSV so the new one can take its place", "Custom DAX query: 25 funnel and goal metrics per recruiter", "Turns the results into a table for the email", "Adds CSS styling so the table reads cleanly in Outlook", "Builds a CSV copy of the same data", "Saves the CSV to the client dashboard folder in SharePoint", "Emails the scorecard with the CSV attached"], "boxes": [[7.84, 1.25, 85.1, 5.0], [7.84, 12.27, 85.1, 5.0], [7.84, 23.41, 85.1, 5.0], [7.84, 34.43, 85.1, 5.0], [7.84, 45.68, 85.1, 5.0], [7.84, 56.82, 85.1, 5.0], [7.84, 67.95, 85.1, 5.0], [7.84, 79.09, 85.1, 5.0], [7.84, 90.23, 85.1, 5.0]], "cw": "400px"}, "digest": {"title": "Daily Interview Digest", "tags": ["Power Automate", "Power BI", "DAX", "Outlook"], "problem": "The interview schedule was in a Power BI dashboard, but busy recruiters didn't always open it before their day started.", "built": "A weekday flow that runs a DAX query on the daily dashboard dataset. It skips blank and test records and pulls company, candidate, job, contact, recruiter and interview status. The rows become an HTML table with custom CSS and are emailed to the team and its mailing lists.", "result": "The day's interviews are in everyone's inbox before the shift starts.", "steps": ["Starts at 7:45 AM, Monday to Friday", "DAX query pulls today's interviews, skipping blank and test records", "Turns the rows into an HTML table", "Adds custom CSS: blue header, clean borders", "Emails the digest to recruiters and client services"], "boxes": [[5.36, 2.85, 89.29, 8.9], [5.36, 23.13, 89.29, 8.9], [5.36, 43.06, 89.29, 8.9], [5.36, 63.17, 89.29, 8.9], [5.36, 83.1, 89.29, 8.9]], "cw": "440px"}, "autofile": {"title": "Raw Data Auto-Filing", "tags": ["Power Automate", "Outlook", "SharePoint"], "problem": "Operations data arrived as email attachments. Each file had to be downloaded and uploaded to SharePoint by hand before the Power BI refresh, and one missed upload meant a stale report.", "built": "An email-triggered flow that fires only on messages with \"Raw data\" in the subject and an attachment. Conditions decide how each file is named, and every attachment is written to the operations folder that feeds the dataset.", "result": "A daily manual step is gone, and the reports refresh from the latest data.", "steps": ["Fires when an email with \"Raw data\" in the subject arrives with attachments", "First check decides which naming path to use", "Loops through every attachment", "Saves each file to SharePoint with a generated name", "Second check: does the subject contain \"Raw Data\"?", "Loops through the attachments", "Saves each file under its original name"], "boxes": [[39.2, 1.36, 21.41, 4.88], [38.99, 12.47, 21.71, 4.76], [6.13, 31.18, 21.81, 4.88], [6.33, 42.06, 21.61, 4.88], [54.57, 31.18, 21.71, 4.88], [40.7, 49.89, 21.81, 4.88], [40.9, 60.77, 21.61, 4.99]], "cw": "100%"}, "snapshot": {"title": "Weekly Workload Snapshot", "tags": ["Power Automate", "Excel Online", "SharePoint"], "problem": "The client-tiering tracker recalculated live. It showed each specialist's load right now, but as soon as it changed, last week's numbers were gone.", "built": "A weekly flow that reads the live table from the Excel workbook on SharePoint, loops through every row, and adds it to a history table with a snapshot date from formatDateTime(), plus the load score and coverage values.", "result": "A growing weekly history for trend charts and fairer workload balancing, with no copy-paste.", "steps": ["Starts every Wednesday at 9:15 AM", "Reads every row of the live workload table in Excel", "Loops through each specialist's row", "Adds the row to the history table with today's snapshot date"], "boxes": [[11.04, 2.76, 78.23, 9.86], [11.04, 24.85, 78.23, 9.86], [10.41, 47.14, 78.86, 9.47], [11.04, 68.64, 78.23, 9.86]], "cw": "470px"}};
+    const tabs = [...document.querySelectorAll('.ptabs [role="tab"]')];
+    const select = (t) => tabs.forEach(b => {
+      const on = b === t;
+      b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(b.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      if (on && typeof replay === 'function') replay(panel);   // replay the mockups in the newly shown tab
+    });
+    // The "See real Power BI reports" button belongs to the Power BI tab only
+    const syncDash = () => { document.getElementById('dashOpen').hidden = document.getElementById('pt-bi').getAttribute('aria-selected') !== 'true'; };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { select(t); syncDash(); });
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(n); syncDash(); n.focus();
+      });
+    });
+    syncDash();
+
+    const $ = (id) => document.getElementById(id);
+    const fv = $('fv'), frame = $('fvFrame'), hl = $('fvHl'), playBtn = $('fvPlay');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let flow = null, step = 0, opener = null, timer = 0;
+    const esc = (s) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    function show(i) {
+      const f = FLOWS[flow], n = f.steps.length;
+      step = (i + n) % n;
+      const [x, y, w, h] = f.boxes[step];
+      Object.assign(hl.style, { left: x + '%', top: y + '%', width: w + '%', height: h + '%' });
+      $('fvNum').textContent = step + 1;
+      $('fvCap').textContent = f.steps[step];
+      $('fvStep').textContent = 'Step ' + (step + 1) + ' of ' + n;
+      [...$('fvDots').children].forEach((d, k) => d.setAttribute('aria-current', k === step ? 'step' : 'false'));
+      // keep the lit step in view on tall flows
+      const img = $('fvImg'), top = img.offsetTop + img.offsetHeight * (y + h / 2) / 100;
+      frame.scrollTo({ top: top - frame.clientHeight / 2, behavior: still.matches ? 'auto' : 'smooth' });
+    }
+    function play(on) {
+      clearInterval(timer); timer = 0;
+      if (on && !still.matches) timer = setInterval(() => show(step + 1), 1900);
+      playBtn.textContent = timer ? '❚❚' : '▶';
+      playBtn.setAttribute('aria-label', timer ? 'Pause the run' : 'Play the run');
+    }
+    const user = (fn) => () => { play(false); fn(); };
+    function open(id, btn) {
+      flow = id; opener = btn;
+      const f = FLOWS[id];
+      $('fvTitle').textContent = f.title;
+      $('fvCanvas').style.setProperty('--cw', f.cw);
+      $('fvCs').innerHTML = '<div class="proj-tags">' + f.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' +
+        '<h4>The problem</h4><p>' + esc(f.problem) + '</p><h4>What I built</h4><p>' + esc(f.built) + '</p><h4>Result</h4><p>' + esc(f.result) + '</p>';
+      $('fvDots').innerHTML = f.steps.map((s, k) => '<button type="button" aria-label="Step ' + (k + 1) + '"></button>').join('');
+      [...$('fvDots').children].forEach((d, k) => d.addEventListener('click', user(() => show(k))));
+      fv.hidden = false;
+      document.body.classList.add('dash-lock');
+      frame.scrollTop = 0;
+      const img = $('fvImg');
+      img.alt = f.title + ' flow diagram';
+      img.onload = () => { show(0); play(true); };
+      img.src = 'flows/' + id + '/canvas.webp';
+      if (img.complete && img.naturalWidth) img.onload();
+      $('fvClose').focus();
+    }
+    function close() {
+      play(false);
+      fv.hidden = true;
+      document.body.classList.remove('dash-lock');
+      if (opener) opener.focus();
+    }
+    document.querySelectorAll('.flow-card[data-flow]').forEach(b => b.addEventListener('click', () => open(b.dataset.flow, b)));
+    $('fvClose').addEventListener('click', close);
+    $('fvPrev').addEventListener('click', user(() => show(step - 1)));
+    $('fvNext').addEventListener('click', user(() => show(step + 1)));
+    playBtn.addEventListener('click', () => play(!timer));
+    window.addEventListener('resize', () => { if (!fv.hidden) show(step); });
+    document.addEventListener('keydown', (e) => {
+      if (fv.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') user(() => show(step + 1))();
+      if (e.key === 'ArrowLeft') user(() => show(step - 1))();
+    });
   })();
 </script>
 </body>
